@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>Level Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .result-container {
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .result-subtitle {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .stat-box {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        .stat-item {
+            background-color: #f1f1f1;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .stars {
+            font-size: 28px;
+            margin: 20px 0;
+            color: gold;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn-row h:commandButton {
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <ui:include src="/includes/header.xhtml" />
+
+    <div class="result-container">
+        <h2 class="result-title">Level Complete!</h2>
+        <h4 class="result-subtitle">Level: #{gameBean.levelName}</h4>
+
+        <div class="stat-box">
+            <div class="stat-item">WPM: #{gameBean.wpm}</div>
+            <div class="stat-item">Accuracy: #{gameBean.accuracy}%</div>
+            <div class="stat-item">Time: #{gameBean.practiceTime}</div>
+        </div>
+
+        <div class="stars">
+            <ui:repeat value="#{[1,2,3]}" var="i">
+                <h:outputText value="⭐" rendered="#{i le gameBean.starsEarned}" />
+                <h:outputText value="☆" rendered="#{i gt gameBean.starsEarned}" />
+            </ui:repeat>
+        </div>
+
+        <div class="btn-row">
+            <h:form>
+                <h:commandButton value="🔁 Replay" action="#{gameBean.resetGame()}" styleClass="btn btn-outline-danger" />
+                <h:commandButton value="⏭ Next Level" action="#{gameBean.nextLevel()}" styleClass="btn btn-outline-primary" />
+                <h:commandButton value="🏠 Home" action="home.xhtml?faces-redirect=true" styleClass="btn btn-outline-success" />
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

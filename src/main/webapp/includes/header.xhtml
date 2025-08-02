@@ -1,0 +1,49 @@
+<!-- /includes/header.xhtml -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="home.xhtml">Typing Game</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Left Side -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.xhtml">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="leaderboard.xhtml">Leaderboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.xhtml">About</a>
+                    </li>
+                </ul>
+
+                <!-- Right Side -->
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="login.xhtml">Logout</a>
+                    </li>
+                    
+                    
+                    <ui:fragment rendered="#{loginBean.loggedIn}">
+    <li class="nav-item">
+        <h:link outcome="/pages/updateProfile.xhtml" styleClass="nav-link">
+            <h:outputText value="#{loginBean.username}" />
+        </h:link>
+    </li>
+</ui:fragment>
+
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</ui:composition>

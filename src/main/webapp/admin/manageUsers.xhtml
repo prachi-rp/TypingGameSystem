@@ -1,0 +1,31 @@
+<ui:composition template="/WEB-INF/layouts/adminLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Manage Users</ui:define>
+
+    <ui:define name="content">
+        <h:form>
+            <h2 class="text-primary">Registered Users</h2>
+
+            <h:dataTable value="#{adminUserBean.users}" var="u"
+                         styleClass="table table-bordered mt-4 text-center">
+
+                <h:column><f:facet name="header">ID</f:facet>#{u.userId}</h:column>
+                <h:column><f:facet name="header">Username</f:facet>#{u.username}</h:column>
+                <h:column><f:facet name="header">Email</f:facet>#{u.email}</h:column>
+                <h:column><f:facet name="header">Password</f:facet>#{u.password}</h:column>
+                <h:column><f:facet name="header">Role</f:facet>#{u.role}</h:column>
+                <h:column><f:facet name="header">Date Created</f:facet>#{u.dateCreated}</h:column>
+                <h:column>
+                    <f:facet name="header">Action</f:facet>
+                    <h:commandButton value="Delete" action="#{adminUserBean.deleteUser(u.userId)}"
+                                     styleClass="btn btn-sm btn-danger"
+                                     onclick="return confirm('Are you sure you want to delete this user?');"/>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

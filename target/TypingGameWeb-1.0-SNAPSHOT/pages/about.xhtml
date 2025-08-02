@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>About | Typing Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        .about-section {
+            background: linear-gradient(to right, #e3f2fd, #fff);
+            padding: 40px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .about-title {
+            font-size: 2rem;
+            color: #007bff;
+            font-weight: 600;
+        }
+
+        .about-subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .feature-box {
+            border-left: 5px solid #007bff;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-home {
+            margin-top: 30px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <ui:include src="/includes/header.xhtml" />
+
+    <div class="container mt-5">
+        <div class="about-section">
+            <h2 class="about-title">About Typing Game</h2>
+            <p class="about-subtitle">
+                Welcome to Typing Game — a fun and interactive platform designed to help you improve your typing speed, accuracy, and overall keyboard skills!
+            </p>
+
+            <div class="feature-box">
+                <div class="feature-title">🎯 Difficulty Levels</div>
+                <div>Progress from Beginner to Extreme with increasing challenges including substitutions, word-by-word typing, and timed tests!</div>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-title">⭐ Star-based Scoring</div>
+                <div>Earn up to 3 stars per level based on your performance. Higher stars unlock new levels!</div>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-title">📈 Leaderboard</div>
+                <div>Track your performance, view your practice history, and climb the leaderboard against other players!</div>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-title">🔐 Account Security</div>
+                <div>We use JWT-based login to ensure your profile and progress stay secure and accessible across devices.</div>
+            </div>
+
+            <div class="text-center btn-home">
+                <h:link value="⬅ Back to Home" outcome="home.xhtml" styleClass="btn btn-outline-primary" />
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>

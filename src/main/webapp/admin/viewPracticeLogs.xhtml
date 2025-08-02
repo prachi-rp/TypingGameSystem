@@ -1,0 +1,56 @@
+<ui:composition template="/WEB-INF/layouts/adminLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Practice Logs</ui:define>
+
+    <ui:define name="content">
+        <h2 class="text-primary text-center mb-4">📊 All User Practice Logs</h2>
+
+        <h:form>
+            <h:dataTable value="#{adminLogBean.logs}" var="log" styleClass="table table-bordered text-center">
+
+    <h:column>
+        <f:facet name="header">Username</f:facet>
+        #{log.username}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Email</f:facet>
+        #{log.email}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Level</f:facet>
+        #{log.levelName}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Start Time</f:facet>
+        #{log.startTime}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">End Time</f:facet>
+        #{log.endTime}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">WPM</f:facet>
+        #{log.wpm}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Accuracy (%)</f:facet>
+        #{log.accuracy}
+    </h:column>
+</h:dataTable>
+
+            <div class="text-center mt-4">
+                <h:link outcome="dashboard.xhtml" value="⬅ Back to Dashboard" styleClass="btn btn-outline-primary"/>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

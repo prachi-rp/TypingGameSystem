@@ -1,0 +1,54 @@
+<ui:composition template="/WEB-INF/layouts/adminLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Admin Dashboard</ui:define>
+
+    <ui:define name="content">
+        <div class="container mt-4">
+            <h2 class="text-primary mb-3"> Welcome!  <strong>#{adminLoginBean.loggedAdmin.username}</strong></h2>
+            <p class="text-muted">Here’s a quick overview of your admin panel:</p>
+
+            <!-- Stats Summary -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card text-white bg-info mb-3">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">📚 Total Levels</h5>
+                            <p class="card-text display-6">#{adminDashboardBean.totalLevels}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card text-white bg-primary mb-3">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">👥 Total Users</h5>
+                            <p class="card-text display-6">#{adminDashboardBean.totalUsers}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card text-white bg-success mb-3">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">📝 Total Practice Logs</h5>
+                            <p class="card-text display-6">#{adminDashboardBean.totalLogs}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <h:form>
+                <div class="d-flex flex-wrap gap-3">
+                    <h:commandButton value="➕ Manage Levels" action="manageLevels.xhtml?faces-redirect=true" styleClass="btn btn-outline-primary btn-lg"/>
+                    <h:commandButton value="👤 View Users" action="manageUsers.xhtml?faces-redirect=true" styleClass="btn btn-outline-info btn-lg"/>
+                    <h:commandButton value="🚪 Logout" action="#{adminLoginBean.logout}" styleClass="btn btn-outline-danger btn-lg"/>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

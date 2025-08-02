@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Typing Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <style>
+        body { background-color: #f5f8fa; font-family: 'Segoe UI', sans-serif; }
+        .game-container { max-width: 720px; margin: 40px auto; padding: 30px; background-color: #fff;
+                          border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+        .char { display: inline-block; font-size: 24px; padding: 4px 6px; margin: 1px;
+                font-family: monospace; border-radius: 4px; transition: 0.2s; }
+
+        .correct { color: black; background-color: #a3f7b5; }
+        .incorrect { color: white; background-color: #dc3545; }
+        .current { text-decoration: underline; background-color: #cfe2ff; color: black; }
+        .upcoming { color: lightgray; }
+
+        .metrics { display: flex; justify-content: space-between; margin: 25px 0 10px; }
+        .metric-box { background-color: #f1f1f1; padding: 12px 20px; border-radius: 10px; font-weight: 500; }
+
+        .progress { height: 20px; margin-top: 20px; }
+        .btn-row { display: flex; justify-content: flex-end; margin-top: 30px; }
+
+        #extreme-timer { font-weight: bold; font-size: 20px; color: #dc3545; text-align: center; margin-bottom: 20px; }
+    </style>
+</h:head>
+
+<h:body>
+    <ui:include src="/includes/header.xhtml" />
+
+    <div class="game-container">
+        <script>
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('timesUp') === 'true') {
+                alert("⏰ Time's up! Submitting your progress.");
+            }
+        </script>
+<f:event type="preRenderView" listener="#{gameBean.processKey}" />
+        <h:form id="typingForm" prependId="false">
+            
+            <h3 class="text-center text-primary mb-4">
+                Typing Game - <h:outputText value="#{gameBean.levelName}" />
+            </h3>
+
+            <div id="extreme-timer"></div>
+
+            <!-- Character display -->
+            <div class="char-container p-3 border rounded" style="min-height: 100px;">
+                <ui:repeat value="#{gameBean.characterList}" var="ch" varStatus="status">
+                    <span class="char #{gameBean.getCharCssClass(status.index)}">
+                        <h:outputText value="#{ch}" />
+                    </span>
+                </ui:repeat>
+            </div>
+
+            <!-- Stats -->
+            <div class="metrics">
+                <div class="metric-box">WPM: <h:outputText value="#{gameBean.wpm}" /></div>
+                <div class="metric-box">Accuracy: <h:outputText value="#{gameBean.accuracy}" />%</div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="progress">
+                <div class="progress-bar bg-success" role="progressbar"
+                     style="width: #{gameBean.progress}%"
+                     aria-valuenow="#{gameBean.progress}" aria-valuemin="0" aria-valuemax="100">
+                    <h:outputText value="#{gameBean.progress}" />%
+                </div>
+            </div>
+
+            <!-- Hidden input for keystrokes -->
+            <h:inputHidden id="typedChar" value="#{gameBean.typedChar}" />
+
+            <!-- Buttons -->
+            <div class="btn-row">
+                <h:commandButton value="🔁 Replay" action="#{gameBean.resetGame()}" styleClass="btn btn-outline-danger me-2"/>
+            </div>
+        </h:form>
+    </div>
+
+    <script>
+        // <![CDATA[
+        let countdown = 20;
+        let timerInterval;
+        let extremeStarted = false;
+
+        function submitKey(char) {
+            const input = document.getElementById("typedChar");
+            input.value = char;
+            document.getElementById("typingForm").submit();
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key.length === 1) {
+                submitKey(e.key);
+            }
+        });
+
+        function startExtremeTimer() {
+            if (extremeStarted) return;
+            extremeStarted = true;
+
+            const timerDisplay = document.getElementById("extreme-timer");
+            timerInterval = setInterval(() => {
+                timerDisplay.innerText = "⏳ Time Left: " + countdown + "s";
+                countdown--;
+                if (countdown < 0) {
+                    clearInterval(timerInterval);
+                    submitKey(" ");
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            const difficulty = "#{gameBean.difficulty}";
+            if (difficulty === "extreme") {
+                startExtremeTimer();
+            }
+        };
+        // ]]>
+    </script>
+</h:body>
+</html>
